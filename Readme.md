@@ -111,7 +111,7 @@ API no Render (web service free, com WebSocket) + MongoDB Atlas M0; web no Rende
 
 ## Estado e próximos passos (conferido em 18/11/2026)
 
-Projeto de estudo (N1): 9 de 10 critérios aplicáveis atendidos. Finalizado: não. Em 21/12/2026, o critério 9 voltou a Parcial: 20 alertas abertos do Dependabot sem decisão (19 de produção e 1 de desenvolvimento; 3 críticos). O nº 621, o `minimatch` do app móvel, está aceito na [ADR-006](docs/ARQUITETURA.md#adr-006--aceitar-os-alertas-de-desenvolvimento-do-dependabot), porque fica nas ferramentas de build e não entra no app. A `master` exige PR e os 4 jobs do CI verdes (ruleset `principal-protegida`, #62).
+Projeto de estudo (N1): 9 de 10 critérios aplicáveis atendidos. Finalizado: não. O critério 9 está Parcial desde 21/12/2026: em 24/12/2026, às 8h05, eram 20 alertas abertos do Dependabot sem decisão, 3 deles críticos. O número muda toda semana; os pacotes estão no [critério 9 do MVP](docs/MVP.md). O nº 621, o `minimatch` do app móvel, está aceito na [ADR-006](docs/ARQUITETURA.md#adr-006--aceitar-os-alertas-de-desenvolvimento-do-dependabot), porque fica nas ferramentas de build e não entra no app. A `master` exige PR e os 4 jobs do CI verdes (ruleset `principal-protegida`, #62).
 
 **O que foi feito**
 - Web migrada do Create React App para Vite e app móvel incluído no CI (#48); `zod` 4 na API (#50 a #56).
