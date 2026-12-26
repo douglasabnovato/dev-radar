@@ -3,8 +3,11 @@
 </h4>
 
 <p align="center">
-  <img alt="Frontend" src="./devradar.png" width="100%">
+  <img alt="Tela do DevRadar no computador: à esquerda, o formulário Cadastrar; à direita, quatro cartões de devs de exemplo com as tecnologias e os links Acessar o perfil no GitHub e Remover" src=".github/lista-computador-2026-12-26.jpg" width="620">
+  <img alt="A mesma tela no celular, a 375 px: o formulário em cima e os cartões embaixo, em uma coluna" src=".github/lista-celular-2026-12-26.jpg" width="98">
 </p>
+
+*Telas de 26/12/2026, com perfis de demonstração e dados em memória.*
 
 <h1 align="center">
     <img alt="DevRadar" src="./devradar.svg" width="250px" />
