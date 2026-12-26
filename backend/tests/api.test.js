@@ -10,6 +10,7 @@ const calculateDistance = require('../src/utils/calculateDistance');
 const parseStringAsArray = require('../src/utils/parseStringAsArray');
 const { createConnectionRegistry } = require('../src/websocket');
 const { createGithubService } = require('../src/services/githubService');
+const schemas = require('../src/validation/schemas');
 const { createMemoryRepository } = require('../src/repositories/memoryDevRepository');
 
 const JUIZ_DE_FORA = { latitude: -21.7642, longitude: -43.3503 };
@@ -51,7 +52,7 @@ test('cadastra dev, notifica em tempo real e não duplica o cadastro', async () 
     const created = await request(app).post('/devs').send(body);
     assert.equal(created.status, 201);
     assert.deepEqual(created.body.techs, ['reactjs', 'node.js']);
-    assert.deepEqual(created.body.location.coordinates, [JUIZ_DE_FORA.longitude, JUIZ_DE_FORA.latitude]);
+    assert.deepEqual(created.body.location.coordinates, [-43.35, -21.76], 'a posição é guardada com 2 casas decimais');
     assert.equal(notified.length, 1);
 
     const again = await request(app).post('/devs').send({ ...body, github_username: 'DouglasABNovato' });
@@ -107,6 +108,17 @@ test('atualiza e remove dev', async () => {
     assert.equal((await request(app).put('/devs/ana').send({ latitude: 1 })).status, 400);
     assert.equal((await request(app).delete('/devs/ana')).status, 204);
     assert.equal((await request(app).delete('/devs/ana')).status, 404);
+});
+
+test('a posição é guardada com 2 casas decimais, no cadastro, na atualização e no aviso; a da busca fica exata', async () => {
+    const onde = (dev) => dev.location.coordinates;
+    const criado = await request(app).post('/devs').send({ github_username: 'ana', techs: 'vue', latitude: '-21.76429', longitude: -43.35501 });
+    assert.deepEqual(onde(criado.body), [-43.36, -21.76]);
+    assert.deepEqual(onde(notified[0][0]), [-43.36, -21.76]);
+    const mudado = await request(app).put('/devs/ana').send({ latitude: -22.906847, longitude: -43.172896 });
+    assert.deepEqual(onde(mudado.body), [-43.17, -22.91]);
+    assert.deepEqual(onde((await request(app).get('/devs')).body[0]), [-43.17, -22.91]);
+    assert.deepEqual(schemas.search.parse({ techs: 'vue', latitude: '-22.906847', longitude: '-43.172896' }), { techs: 'vue', latitude: -22.906847, longitude: -43.172896 });
 });
 
 test('registro de conexões: filtra por raio e tecnologia e remove ao desconectar', () => {
