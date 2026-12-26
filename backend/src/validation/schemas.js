@@ -2,19 +2,25 @@
  * schemas.js · validação de entrada com zod: usuário do GitHub, tecnologias e coordenadas válidas.
  */
 const { z } = require('zod');
+const parseStringAsArray = require('../utils/parseStringAsArray');
 
-const latitude = z.coerce.number().min(-90, 'latitude entre -90 e 90').max(90, 'latitude entre -90 e 90');
-const longitude = z.coerce.number().min(-180, 'longitude entre -180 e 180').max(180, 'longitude entre -180 e 180');
-const techs = z.string().trim().min(1, 'informe ao menos uma tecnologia').max(200);
-const githubUsername = z
-    .string()
+const latitude = z.coerce.number({ error: 'Informe a latitude.' }).min(-90, 'Latitude: entre -90 e 90.').max(90, 'Latitude: entre -90 e 90.');
+const longitude = z.coerce.number({ error: 'Informe a longitude.' }).min(-180, 'Longitude: entre -180 e 180.').max(180, 'Longitude: entre -180 e 180.');
+/* Só vírgulas e espaços não contam: o dev ficaria sem tecnologia e nunca apareceria na busca */
+const techs = z
+    .string({ error: 'Informe ao menos uma tecnologia.' })
     .trim()
-    .regex(/^[a-z\d](?:[a-z\d]|-(?=[a-z\d])){0,38}$/i, 'usuário do GitHub inválido');
+    .max(200, 'Tecnologias: até 200 letras.')
+    .refine((lista) => parseStringAsArray(lista).length > 0, 'Informe ao menos uma tecnologia.');
+const githubUsername = z
+    .string({ error: 'Informe o usuário do GitHub.' })
+    .trim()
+    .regex(/^[a-z\d](?:[a-z\d]|-(?=[a-z\d])){0,38}$/i, 'Usuário do GitHub inválido. Use só o nome, sem @ nem espaço.');
 
 module.exports = {
     createDev: z.object({ github_username: githubUsername, techs, latitude, longitude }),
     updateDev: z.object({ techs: techs.optional(), latitude: latitude.optional(), longitude: longitude.optional() })
-        .refine((data) => (data.latitude === undefined) === (data.longitude === undefined), 'envie latitude e longitude juntas'),
+        .refine((data) => (data.latitude === undefined) === (data.longitude === undefined), 'Envie latitude e longitude juntas.'),
     search: z.object({ techs, latitude, longitude }),
     githubUsername,
 };

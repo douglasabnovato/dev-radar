@@ -22,8 +22,9 @@ function DevForm({ onSubmit }) {
     }
     navigator.geolocation.getCurrentPosition(
       (position) => {
-        setLatitude(String(position.coords.latitude));
-        setLongitude(String(position.coords.longitude));
+        /* 2 casas decimais, cerca de 1 km: a posição fica pública e não precisa mostrar o endereço da pessoa */
+        setLatitude(String(Number(position.coords.latitude.toFixed(2))));
+        setLongitude(String(Number(position.coords.longitude.toFixed(2))));
         setGeoMessage("");
       },
       () => setGeoMessage("Não foi possível obter sua localização. Preencha latitude e longitude."),
@@ -71,6 +72,7 @@ function DevForm({ onSubmit }) {
           <input type="number" step="any" min="-180" max="180" name="longitude" id="longitude" required value={longitude} onChange={(e) => setLongitude(e.target.value)} />
         </div>
       </div>
+      <p className="form-hint">A posição e o perfil do GitHub ficam visíveis para quem usa o DevRadar. Preenchemos uma posição aproximada, de cerca de 1 km.</p>
       {geoMessage && <p className="form-hint" role="status">{geoMessage}</p>}
 
       {feedback && (

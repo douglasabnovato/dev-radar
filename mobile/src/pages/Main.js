@@ -17,28 +17,37 @@ function Main({ navigation }) {
   const [message, setMessage] = useState("");
   const [loading, setLoading] = useState(false);
 
-  useEffect(() => {
-    /* Pede permissão e centraliza o mapa na posição atual. */
-    async function loadInitialPosition() {
+  /* Pede permissão e centraliza o mapa na posição atual; com o GPS desligado, avisa em vez de carregar para sempre. */
+  async function loadInitialPosition() {
+    setMessage("");
+    try {
       const { granted } = await requestForegroundPermissionsAsync();
       if (!granted) {
         setMessage("Permita o acesso à localização para ver devs perto de você.");
         return;
       }
-      const { coords } = await getCurrentPositionAsync({ enableHighAccuracy: true });
+      const { coords } = await getCurrentPositionAsync();
       setCurrentRegion({
         latitude: coords.latitude,
         longitude: coords.longitude,
         latitudeDelta: 0.04,
         longitudeDelta: 0.04,
       });
+    } catch {
+      setMessage("Não foi possível achar sua localização. Ligue o GPS e tente de novo.");
     }
+  }
+
+  useEffect(() => {
     loadInitialPosition();
     return () => disconnect();
   }, []);
 
   useEffect(() => {
-    subscribeToNewDevs((dev) => setDevs((current) => [...current.filter((d) => d._id !== dev._id), dev]));
+    subscribeToNewDevs((dev) => {
+      setDevs((current) => [...current.filter((d) => d._id !== dev._id), dev]);
+      setMessage("");
+    });
   }, []);
 
   /* Reconecta o WebSocket com a região e as tecnologias atuais. */
@@ -77,7 +86,14 @@ function Main({ navigation }) {
   if (!currentRegion) {
     return (
       <View style={styles.centered}>
-        {message ? <Text style={styles.message}>{message}</Text> : <ActivityIndicator size="large" color="#7D40E7" />}
+        {message ? (
+          <>
+            <Text style={styles.message} accessibilityLiveRegion="polite">{message}</Text>
+            <TouchableOpacity onPress={loadInitialPosition} style={styles.retry} accessibilityRole="button">
+              <Text style={styles.retryText}>Tentar de novo</Text>
+            </TouchableOpacity>
+          </>
+        ) : <ActivityIndicator size="large" color="#7D40E7" />}
       </View>
     );
   }
@@ -134,6 +150,21 @@ const styles = StyleSheet.create({
     message: {
         textAlign: "center",
         color: "#333",
+        fontSize: 16,
+    },
+
+    retry: {
+        marginTop: 16,
+        minHeight: 48,
+        justifyContent: "center",
+        paddingHorizontal: 24,
+        borderRadius: 8,
+        backgroundColor: "#7D40E7",
+    },
+
+    retryText: {
+        color: "#FFF",
+        fontWeight: "bold",
         fontSize: 16,
     },
 

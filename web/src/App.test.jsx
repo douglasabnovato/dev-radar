@@ -27,6 +27,37 @@ describe("App", () => {
     expect(await screen.findByRole("heading", { name: "Ana" })).toBeInTheDocument();
   });
 
+  test("cadastro depois de uma falha na lista carrega a lista de novo", async () => {
+    api.get.mockRejectedValueOnce(new Error("Network Error")).mockResolvedValueOnce({ data: [DEV] });
+    api.post.mockResolvedValueOnce({ status: 201, data: DEV });
+    render(<App />);
+    await screen.findByRole("alert");
+    fireEvent.change(screen.getByLabelText("Usuário do GitHub"), { target: { value: "ana" } });
+    fireEvent.change(screen.getByLabelText("Tecnologias"), { target: { value: "react" } });
+    fireEvent.click(screen.getByRole("button", { name: "Salvar" }));
+    expect(await screen.findByRole("heading", { name: "Ana" })).toBeInTheDocument();
+    expect(screen.queryByRole("alert")).toBeNull();
+  });
+
+  test("a posição do navegador entra arredondada, com cerca de 1 km", async () => {
+    global.navigator.geolocation = { getCurrentPosition: (ok) => ok({ coords: { latitude: -21.764234, longitude: -43.350312 } }) };
+    api.get.mockResolvedValueOnce({ data: [] });
+    render(<App />);
+    await screen.findByText(/Nenhum dev cadastrado/);
+    expect(screen.getByLabelText("Latitude")).toHaveValue(-21.76);
+    expect(screen.getByLabelText("Longitude")).toHaveValue(-43.35);
+  });
+
+  test("remover anuncia a saída e leva o foco ao título da lista", async () => {
+    api.get.mockResolvedValueOnce({ data: [DEV] });
+    api.delete.mockResolvedValueOnce({ status: 204 });
+    vi.spyOn(window, "confirm").mockReturnValue(true);
+    render(<App />);
+    fireEvent.click(await screen.findByRole("button", { name: /Remover/ }));
+    expect(await screen.findByText("ana saiu do radar.")).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Devs cadastrados" })).toHaveFocus();
+  });
+
   test("mostra estado vazio", async () => {
     api.get.mockResolvedValueOnce({ data: [] });
     render(<App />);

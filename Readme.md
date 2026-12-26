@@ -9,40 +9,24 @@
 </p>
 
 <h1 align="center">
-    <img alt="DevRadar" title="#delicinha" src="./devradar.svg" width="250px" />
+    <img alt="DevRadar" src="./devradar.svg" width="250px" />
 </h1>
 
 <p align="center">
-  <img alt="GitHub language count" src="https://img.shields.io/github/languages/count/Rocketseat/semana-omnistack-10">
-
-  <img alt="Repository size" src="https://img.shields.io/github/repo-size/Rocketseat/semana-omnistack-10">
-  
-  <a href="https://github.com/Rocketseat/semana-omnistack-10/commits/master">
-    <img alt="GitHub last commit" src="https://img.shields.io/github/last-commit/Rocketseat/semana-omnistack-10">
-  </a>
-
-  <a href="https://github.com/Rocketseat/semana-omnistack-10/issues">
-    <img alt="Repository issues" src="https://img.shields.io/github/issues/Rocketseat/semana-omnistack-10">
-  </a>
-
   <img alt="License" src="https://img.shields.io/badge/license-MIT-brightgreen">
 </p>
 
 <p align="center">
   <a href="#rocket-tecnologias">Tecnologias</a>&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;
   <a href="#-projeto">Projeto</a>&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;
-  <a href="#-layout">Layout</a>&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;
-  <a href="#-como-contribuir">Como contribuir</a>&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;
   <a href="#memo-licença">Licença</a>
 </p>
 
 ## 🧠 O que aprendi
 
-> Proposta de 01/11/2026, escrita a partir do código e das dependências. Ajuste com a sua experiência.
-
 - Integrar API, web React e app Expo.
 
-App móvel: Expo 57, React Native 0.86 e React Navigation 7 (desde 09/11/2026). O CI instala, testa e empacota para Android (`expo export`).
+  App móvel: Expo 57, React Native 0.86 e React Navigation 7 (desde 09/11/2026). O CI instala, testa e empacota para Android (`expo export`).
 
 - Buscar registros por localização, usando Mongoose e mapas no celular.
 - Atualizar telas em tempo real com Socket.IO.
@@ -123,8 +107,6 @@ Projeto de estudo (N1): 9 de 10 critérios aplicáveis atendidos. Finalizado: n�
 
 **O que queremos fazer**
 - #69 Abrir o app migrado (Expo 57) num aparelho.
-- #85 Testar erro, vazio e localização negada na tela do mapa do app.
-- #84 Manter o `docs/MVP.md` e este README iguais ao que a API mostra.
 - #61 Decidir a publicação no Render (responsável). O endereço `dev-radar.onrender.com` respondeu 404 em 18/11/2026, por isso não há link aqui.
 - O `minimatch` da ADR-006 se revê na migração para o Expo 58.
 
@@ -148,11 +130,6 @@ Esse projeto foi desenvolvido com as seguintes tecnologias:
 - MongoDB Atlas
 - MongoDB Compass
 
-### 🔖 Layout
-
-Você pode visualizar o layout do projeto através [desse link](https://www.figma.com/file).
-É necessário ter conta no [Figma](https://figma.com) para acessá-lo.
-
 ## Configurar Ambiente
 
 - nodejs
@@ -167,10 +144,10 @@ Você pode visualizar o layout do projeto através [desse link](https://www.figm
 - [x] backend com Nodejs 
 - [x] regras de negócio 
 - [x] conexão com banco de dados
-- [x] envio de e-mail
+- [x] envio de e-mail (tema da aula; não está neste código)
 - [x] comunicação com webservices
-- [x] autenticação do usuário 
-- [x] criptografia e segurança
+- [x] autenticação do usuário (tema da aula; não está neste código)
+- [x] criptografia e segurança (tema da aula; não está neste código)
 - [x] Json a estrutura de dados para interligar o backend com o frontend 
 - [x] `yarn init -y` : na pasta C:\douglasabnovato\rocketseat\omnistack-10\backend
 - [x] `package.json` : arquivo de configuração

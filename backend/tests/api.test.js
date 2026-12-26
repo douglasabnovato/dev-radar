@@ -67,6 +67,30 @@ test('valida entrada e trata usuário inexistente no GitHub', async () => {
     assert.match(missing.body.error, /não encontrado/);
 });
 
+test('mensagens de validação em português, sem o nome técnico do campo', async () => {
+    const base = { github_username: 'ana', techs: 'go', ...JUIZ_DE_FORA };
+    const casos = [
+        [{ github_username: '@ana' }, 'Usuário do GitHub inválido. Use só o nome, sem @ nem espaço.'],
+        [{ techs: ' , ,' }, 'Informe ao menos uma tecnologia.'],
+        [{ techs: undefined }, 'Informe ao menos uma tecnologia.'],
+        [{ techs: 'a'.repeat(201) }, 'Tecnologias: até 200 letras.'],
+        [{ latitude: 200 }, 'Latitude: entre -90 e 90.'],
+        [{ longitude: 'x' }, 'Informe a longitude.'],
+    ];
+    for (const [troca, mensagem] of casos) {
+        const resposta = await request(app).post('/devs').send({ ...base, ...troca });
+        assert.equal(resposta.status, 400);
+        assert.equal(resposta.body.error, mensagem);
+    }
+});
+
+test('o raio do tempo real segue o da busca', () => {
+    const curto = createConnectionRegistry(1000);
+    curto.add('a', { latitude: -21.76, longitude: -43.35 }, ['react']);
+    assert.equal(curto.findNearby({ latitude: -21.76, longitude: -43.35 }, ['react']).length, 1);
+    assert.equal(curto.findNearby({ latitude: -21.78, longitude: -43.35 }, ['react']).length, 0);
+});
+
 test('busca por tecnologia dentro de 10 km', async () => {
     await request(app).post('/devs').send({ github_username: 'perto', techs: 'react', ...JUIZ_DE_FORA });
     await request(app).post('/devs').send({ github_username: 'longe', techs: 'react', latitude: -22.9068, longitude: -43.1729 });

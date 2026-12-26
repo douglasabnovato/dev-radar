@@ -25,7 +25,7 @@ async function main() {
         radiusMeters: env.searchRadiusMeters,
     });
     const server = http.createServer(app);
-    notifier = setupWebsocket(server, { corsOrigin: env.corsOrigin });
+    notifier = setupWebsocket(server, { corsOrigin: env.corsOrigin, radiusMeters: env.searchRadiusMeters });
     server.listen(env.port, () => console.log(`DevRadar API em http://localhost:${env.port}`));
 }
 
