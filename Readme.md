@@ -4,7 +4,7 @@
 
 <p align="center">
   <img alt="Tela do DevRadar no computador: à esquerda, o formulário Cadastrar; à direita, quatro cartões de devs de exemplo com as tecnologias e os links Acessar o perfil no GitHub e Remover" src=".github/lista-computador-2026-12-26.jpg" width="620">
-  <img alt="A mesma tela no celular, a 375 px: o formulário em cima e os cartões embaixo, em uma coluna" src=".github/lista-celular-2026-12-26.jpg" width="98">
+  <img alt="A mesma tela no celular, a 375 px: o formulário Cadastrar em cima e, embaixo, o primeiro cartão, na largura toda" src=".github/lista-celular-2026-12-26.jpg" width="190">
 </p>
 
 *Telas de 26/12/2026, com perfis de demonstração e dados em memória.*
@@ -27,7 +27,7 @@
 
 Critérios, testes e medições: [docs/MVP.md](docs/MVP.md). O que falta: [issues abertas](https://github.com/douglasabnovato/dev-radar/issues). Ciclos anteriores: [docs/HISTORICO.md](docs/HISTORICO.md).
 
-Projeto de estudo (N1): 9 de 10 critérios aplicáveis atendidos. Finalizado: não. Em 26/12/2026, a `master` tinha 23 alertas abertos do Dependabot. As dependências desta versão corrigem 20 deles; ficam 1 do `mongodb`, que pede outra versão maior do Mongoose, e 2 do `minimatch` do Expo.
+Projeto de estudo (N1): 9 de 10 critérios aplicáveis atendidos. Finalizado: não. Em 26/12/2026, às 20h47, a `master` tinha 24 alertas abertos do Dependabot. As dependências desta versão corrigem 21 deles; ficam 1 do `mongodb`, que pede outra versão maior do Mongoose, e 2 do `minimatch` do Expo.
 
 ## 🧠 O que aprendi
 
