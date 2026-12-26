@@ -10,9 +10,12 @@ function createMemoryRepository() {
     return {
         list: async () => [...devs.values()].reverse(),
         findByUsername: async (username) => devs.get(username.toLowerCase()) || null,
+        /* Usuário em minúsculas e único, como no índice do MongoDB (erro 11000). */
         create: async ({ latitude, longitude, ...data }) => {
-            const dev = { _id: String(nextId++), ...data, location: { type: 'Point', coordinates: [longitude, latitude] } };
-            devs.set(dev.github_username.toLowerCase(), dev);
+            const github_username = data.github_username.toLowerCase();
+            if (devs.has(github_username)) throw Object.assign(new Error('Dev já cadastrado.'), { code: 11000 });
+            const dev = { _id: String(nextId++), ...data, github_username, location: { type: 'Point', coordinates: [longitude, latitude] } };
+            devs.set(github_username, dev);
             return dev;
         },
         updateByUsername: async (username, { techs, latitude, longitude }) => {
@@ -23,10 +26,14 @@ function createMemoryRepository() {
             return dev;
         },
         deleteByUsername: async (username) => devs.delete(username.toLowerCase()),
+        /* Do mais perto para o mais longe, como o $near. */
         searchNear: async ({ latitude, longitude, techs, maxDistance }) =>
-            [...devs.values()].filter((dev) =>
-                dev.techs.some((tech) => techs.includes(tech)) &&
-                calculateDistance({ latitude, longitude }, { latitude: dev.location.coordinates[1], longitude: dev.location.coordinates[0] }) * 1000 <= maxDistance),
+            [...devs.values()]
+                .filter((dev) => dev.techs.some((tech) => techs.includes(tech)))
+                .map((dev) => ({ dev, meters: calculateDistance({ latitude, longitude }, { latitude: dev.location.coordinates[1], longitude: dev.location.coordinates[0] }) * 1000 }))
+                .filter(({ meters }) => meters <= maxDistance)
+                .sort((a, b) => a.meters - b.meters)
+                .map(({ dev }) => dev),
     };
 }
 

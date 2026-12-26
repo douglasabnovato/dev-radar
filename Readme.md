@@ -46,7 +46,7 @@ Pré-requisitos: Node.js 22.12 ou mais (o `@axe-core/playwright` 4.14 exige; o C
 cd backend
 cp .env.example .env      # preencha MONGODB_URI
 npm install
-npm run dev               # ou npm start · npm test (10 testes)
+npm run dev               # ou npm start · npm test (14 testes, e 1 que pede TEST_MONGODB_URI)
 npm run demo              # sem MongoDB: dados em memória (somem ao parar)
 
 # Web (porta 3000)
