@@ -1,5 +1,7 @@
 # Análise do projeto — DevRadar
 
+> **Registro histórico, de 27/09/2026.** Descreve o projeto naquela data; o que mudou depois não está aqui. O estado de hoje está em [MVP.md](MVP.md).
+
 > Data da análise: 27/09/2026 · Branch analisada: `master` · Grupo: **fullstack (API + web + mobile)**
 
 ## 1. Contexto de produto
