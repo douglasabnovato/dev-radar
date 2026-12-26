@@ -41,6 +41,7 @@ App migrado para o Expo 57 e React Navigation 7 (#63); fluxo principal percorrid
 
 ## Histórico
 
+- 25/12/2026 (na branch, ainda fora da `master`): correções compatíveis no lock das 3 partes, só com `npm audit fix --package-lock-only`. `web`: 0 avisos (`vite` 8.4.6, `axios` 1.23.0). `backend`: restam 5, do `mongodb` do Mongoose 6 e do `nodemon`, que pedem versão maior. `mobile`: restam 8, do Expo e do `parse5` dos testes. O critério 9 segue Parcial. Ícone próprio na página web e README com os ciclos antigos em `HISTORICO.md`.
 - 24/12/2026, 8h05: 21 alertas abertos, 20 sem decisão, 3 críticos. Desde 21/12, o GitHub retirou o nº 640 (`mongoose`), e entrou o nº 648 (`axios`, em `web`). Critério 9 segue Parcial; Resumo e Finalizado sem mudança. O texto passa a apontar para a página de alertas.
 - 21/12/2026: 20 alertas abertos do Dependabot sem decisão (19 de produção e 1 de desenvolvimento; 3 críticos). Critério 9: Atende → Parcial. Resumo: 10 → 9 de 10; Finalizado: sim → não. O nº 621 (`minimatch`) segue coberto pela ADR-006.
 - 25/11/2026: o critério 8 vale também a 320 px, com o usuário de 39 letras e as 3 medidas de corte (#92, run 45563108817, 2 passed). O cartão do dev cabe com o nome mais longo. Os alvos de toque (#93) e a margem (#94) ficaram em issues. O resumo segue em 10 de 10.
