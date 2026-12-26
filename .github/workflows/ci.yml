@@ -16,8 +16,8 @@ jobs:
     services:
       # Banco vazio para o contrato dos repositórios; some no fim do job
       mongodb:
-        # Versão e digest fixos: para atualizar, troque os dois juntos
-        image: mongo:8.0.40@sha256:409c6c0c62512e19f2b24460e17d5114ed147d555ef4b782d72c902cb816c81c
+        # 6.0: a última com suporte completo no driver do Mongoose 6. Versão e digest fixos: troque os dois juntos
+        image: mongo:6.0.28@sha256:8b6d8f5bbedb25cb73517b65cf99f13aeb75ad5b157a56c479287a840bbad3ac
         ports: ["27017:27017"]
         options: >-
           --health-cmd "mongosh --quiet --eval 'db.runCommand({ ping: 1 })'"
