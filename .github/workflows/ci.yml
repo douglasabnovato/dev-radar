@@ -13,6 +13,19 @@ permissions:
 jobs:
   backend:
     runs-on: ubuntu-latest
+    services:
+      # Banco vazio para o contrato dos repositórios; some no fim do job
+      mongodb:
+        # Versão e digest fixos: para atualizar, troque os dois juntos
+        image: mongo:8.0.40@sha256:409c6c0c62512e19f2b24460e17d5114ed147d555ef4b782d72c902cb816c81c
+        ports: ["27017:27017"]
+        options: >-
+          --health-cmd "mongosh --quiet --eval 'db.runCommand({ ping: 1 })'"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 12
+    env:
+      TEST_MONGODB_URI: mongodb://127.0.0.1:27017
     defaults:
       run:
         working-directory: backend
