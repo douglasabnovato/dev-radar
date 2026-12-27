@@ -74,7 +74,7 @@ Socket.IO: o cliente conecta com `query = { latitude, longitude, techs }`; receb
 - Em 09/11/2026 o app foi migrado do Expo SDK 43 para o 57, com React Navigation 7 no lugar do `react-navigation` 4 (#63). Falta abrir as telas num aparelho (#69).
 
 ### ADR-006 — Aceitar os alertas de desenvolvimento do Dependabot
-- **Status:** Aceita. **Data:** 16/11/2026.
+- **Status:** o nº 621 tem correção desde 27/12/2026 (adendo no fim desta ADR). Até ela chegar à `master`, está à espera do aceite do responsável; antes esta linha dizia "Aceita". **Data:** 16/11/2026.
 - **Contexto:** em 16/11/2026, às 14h39, `gh api "repos/douglasabnovato/dev-radar/dependabot/alerts?state=open&per_page=100"` devolveu 3 alertas, todos em `mobile/package-lock.json`. API e web não têm alerta. Regra para os alertas, ordem do responsável repassada pelo DG líder em 16/11/2026: "Regra geral por ADR. alertas que nao atrapalham a producao, pode passar. os que atrapalham, entender, escolher a melhor estrategia para manter a funcionalidade". "Produção" é a API e a web publicadas e o JavaScript que o Metro empacota no app (estudo N1, roda no Expo Go, sem build em loja).
 - **Decisão:**
 
@@ -96,6 +96,15 @@ Socket.IO: o cliente conecta com `query = { latitude, longitude, techs }`; receb
     ```
   - **A regra:** se aparecer um run não verde com outra causa, a conta reabre e o run é investigado. Vale para um run do `CI` e para um do Dependabot com causa diferente de `security_update_not_possible`.
 - **Quando revisar:** se `minimatch`, `deepmerge` ou `@expo/fingerprint` aparecerem no mapa de fontes do `npx expo export`; se sair correção sem versão maior dentro do Expo 57; na migração para o Expo SDK 58.
+
+#### Adendo de 27/12/2026: o `minimatch` do Expo tem correção
+
+- **O que muda:** `overrides` no `mobile/package.json` põe o `minimatch` 11 no `@expo/fingerprint`. O nº 621 fecha quando esta versão chegar à `master`, e outro alerta do mesmo pacote fecha junto. Até lá, ele fica **à espera do aceite do responsável**.
+- **Origem do registro antigo:** só a regra geral de 16/11/2026. O responsável não aceitou o alerta em particular.
+- **Por que dá:** o `@expo/fingerprint` só cria `Minimatch` e chama `match`. Em 27/12/2026, as funções do `@expo/fingerprint` 57 que usam o `minimatch` (`src/utils/Path.ts`), com os 37 padrões padrão dele e mais 6 de exemplo, deram o mesmo resultado em 400 mil caminhos com o 10.2.6 e com o 11.0.26.
+- **O risco era baixo:** o código do Expo registra que a falha não se aplica a ele, porque não muda o `optimizationLevel`.
+- **Só o CI prova:** a instalação pelo lock e os testes do app. O cálculo do `fingerprint` inteiro não foi rodado.
+- **Rever** quando o `@expo/fingerprint` pedir o `minimatch` 11: o `overrides` pode sair. Em 27/12/2026, nem o 0.23.1 pede.
 
 ## 6. Fora do escopo
 - Autenticação (hoje qualquer pessoa pode editar/remover um cadastro pelo nome de usuário — aceitável no MVP de portfólio, mas precisa de login com GitHub OAuth antes de uso real).
