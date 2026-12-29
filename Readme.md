@@ -27,7 +27,7 @@
 
 Critérios, testes e medições: [docs/MVP.md](docs/MVP.md). O que falta: [issues abertas](https://github.com/douglasabnovato/dev-radar/issues). Ciclos anteriores: [docs/HISTORICO.md](docs/HISTORICO.md).
 
-Projeto de estudo (N1): 9 de 10 critérios aplicáveis atendidos. Finalizado: não. Em 26/12/2026, às 20h47, a `master` tinha 24 alertas abertos do Dependabot. As dependências desta versão corrigem 21 deles; ficam 1 do `mongodb`, que pede outra versão maior do Mongoose, e 2 do `minimatch` do Expo.
+Projeto de estudo (N1): 9 de 10 critérios aplicáveis atendidos. Finalizado: não. As dependências desta versão corrigem a maior parte dos alertas do Dependabot. Ficam o do `mongodb`, que pede outra versão maior do Mongoose, e os do `node-forge`, no app.
 
 ## 🧠 O que aprendi
 
@@ -46,7 +46,7 @@ O Dev Radar é uma aplicação que segue alguns parâmetros para localizar desen
 
 ## ▶️ Como executar
 
-Pré-requisitos: Node.js 22.12 ou mais (o `@axe-core/playwright` 4.14 exige; o CI usa o 22) e um cluster gratuito no MongoDB Atlas (ou `npm run demo`, sem banco).
+Pré-requisitos: Node.js 22.22.2 ou mais novo dentro do 22, ou 24.15 ou mais novo (o `jsdom` dos testes da web exige; o CI usa o 22) e um cluster gratuito no MongoDB Atlas (ou `npm run demo`, sem banco).
 
 ```bash
 # API (porta 3333)
@@ -188,7 +188,7 @@ Esse projeto foi desenvolvido com as seguintes tecnologias:
 
 ## :memo: Licença
 
-Esse projeto está sob a licença MIT. Veja o arquivo [LICENSE](.github/LICENSE.md) para mais detalhes.
+Esse projeto está sob a licença MIT.
 
 ---
 
