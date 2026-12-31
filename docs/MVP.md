@@ -41,6 +41,7 @@ App migrado para o Expo 57 e React Navigation 7 (#63); fluxo principal percorrid
 
 ## Histórico
 
+- 31/12/2026, 01h30: 18 alertas abertos do Dependabot: 14 do `node-forge`, 2 do `glob` e 1 do `js-yaml`, no app, e 1 do `mongodb`, na API. O GitHub abriu mais depois da publicação de 30/12. Critério 9: segue Parcial.
 - 29/12/2026, 00h19: 27 alertas abertos do Dependabot; entraram 3 do `node-forge` (nº 652 a 654). Esta versão corrige 23; ficam o nº 639 (`mongodb`) e os 3 do `node-forge`, na ferramenta do Expo, que pedem a 1.5.0. Critério 9: segue Parcial.
 - 27/12/2026: `overrides` do `minimatch` 11 no `@expo/fingerprint` corrige os nº 621 e 633. Esta versão corrige 23 dos 24; fica o nº 639 (`mongodb`). Critério 9: segue Parcial.
 - 26/12/2026, 20h47: 24 alertas abertos do Dependabot, 23 sem decisão, 3 críticos. Critério 9: Atende → Parcial, desde 21/12/2026. Resumo: 10 → 9 de 10; Finalizado: sim → não. Esta versão corrige 21 dos 24 nos 3 `package-lock.json`; ficam o nº 639 (`mongodb`, que pede outra versão maior do Mongoose) e os nº 621 e 633 (`minimatch` do Expo; o 621 está na ADR-006). Entram também o cadastro mais claro, a posição guardada com 2 casas decimais, os cartões na largura toda até 1000 px e as telas novas no README. No computador, com 16 pacotes em versão vizinha da do lock, passaram 15 testes da API, 6 da web e o fluxo no navegador; o do MongoDB e os do app ficam com o CI.
