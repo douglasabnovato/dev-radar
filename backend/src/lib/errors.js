@@ -13,9 +13,7 @@ class AppError extends Error {
 function parse(schema, data) {
     const result = schema.safeParse(data ?? {});
     if (!result.success) {
-        const issue = result.error.issues[0];
-        const field = issue.path.join('.');
-        throw new AppError(field ? `${field}: ${issue.message}` : issue.message, 400);
+        throw new AppError(result.error.issues[0].message, 400);
     }
     return result.data;
 }

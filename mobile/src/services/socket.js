@@ -18,9 +18,9 @@ function connect(latitude, longitude, techs) {
   socket.connect();
 }
 
-/* Desconecta se estiver conectado. */
+/* Desconecta sempre: com a conexão ainda abrindo, socket.connected é falso e a antiga seguia com as tecnologias velhas. */
 function disconnect() {
-  if (socket.connected) socket.disconnect();
+  socket.disconnect();
 }
 
 export { connect, disconnect, subscribeToNewDevs };

@@ -47,6 +47,23 @@ test("localização negada: pede a permissão e não abre o mapa", async () => {
   expect(getCurrentPositionAsync).not.toHaveBeenCalled();
 });
 
+test("GPS desligado: avisa e, ao tentar de novo, abre o mapa", async () => {
+  getCurrentPositionAsync.mockRejectedValueOnce(new Error("Location services are disabled"));
+  await render(<Main navigation={navigation} />);
+  expect(await screen.findByText("Não foi possível achar sua localização. Ligue o GPS e tente de novo.")).toBeOnTheScreen();
+  await fireEvent.press(screen.getByRole("button", { name: "Tentar de novo" }));
+  expect(await screen.findByTestId("mapa")).toBeOnTheScreen();
+});
+
+test("busca vazia e depois um dev pelo socket: o aviso de vazio some", async () => {
+  api.get.mockResolvedValue({ data: { devs: [] } });
+  await buscar("C");
+  expect(await screen.findByText(/Nenhum dev com essas tecnologias/)).toBeOnTheScreen();
+  const chegou = subscribeToNewDevs.mock.calls[0][0];
+  await act(async () => chegou({ _id: "3", name: "Linus", bio: "Kernel", techs: ["C"], github_username: "linus", avatar_url: "https://avatars.githubusercontent.com/u/3", location: { coordinates: [-46.63, -23.55] } }));
+  expect(screen.queryByText(/Nenhum dev com essas tecnologias/)).toBeNull();
+});
+
 test("busca sem tecnologia: pede uma e não chama a API", async () => {
   await buscar("   ");
   expect(await screen.findByText("Digite ao menos uma tecnologia, por exemplo: React.")).toBeOnTheScreen();

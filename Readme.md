@@ -1,48 +1,39 @@
-> **Projeto de estudo.** Estado conferido em 31/10/2026: os endereços que seguem fora do ar foram retirados deste README. Detalhes em [docs/AVALIACAO.md](docs/AVALIACAO.md) e próximos passos em [docs/PLANO-ESTRATEGICO.md](docs/PLANO-ESTRATEGICO.md).
-
 <h4 align="center">
   🚀 Dev Radar
 </h4>
 
 <p align="center">
-  <img alt="Frontend" src="./devradar.png" width="100%">
+  <img alt="Tela do DevRadar no computador: à esquerda, o formulário Cadastrar; à direita, quatro cartões de devs de exemplo com as tecnologias e os links Acessar o perfil no GitHub e Remover" src=".github/lista-computador-2026-12-26.jpg" width="620">
+  <img alt="A mesma tela no celular, a 375 px: o formulário Cadastrar em cima e, embaixo, o primeiro cartão, na largura toda" src=".github/lista-celular-2026-12-26.jpg" width="190">
 </p>
 
+*Telas de 26/12/2026, com perfis de demonstração e dados em memória.*
+
 <h1 align="center">
-    <img alt="DevRadar" title="#delicinha" src="./devradar.svg" width="250px" />
+    <img alt="DevRadar" src="./devradar.svg" width="250px" />
 </h1>
 
 <p align="center">
-  <img alt="GitHub language count" src="https://img.shields.io/github/languages/count/Rocketseat/semana-omnistack-10">
-
-  <img alt="Repository size" src="https://img.shields.io/github/repo-size/Rocketseat/semana-omnistack-10">
-  
-  <a href="https://github.com/Rocketseat/semana-omnistack-10/commits/master">
-    <img alt="GitHub last commit" src="https://img.shields.io/github/last-commit/Rocketseat/semana-omnistack-10">
-  </a>
-
-  <a href="https://github.com/Rocketseat/semana-omnistack-10/issues">
-    <img alt="Repository issues" src="https://img.shields.io/github/issues/Rocketseat/semana-omnistack-10">
-  </a>
-
   <img alt="License" src="https://img.shields.io/badge/license-MIT-brightgreen">
 </p>
 
 <p align="center">
   <a href="#rocket-tecnologias">Tecnologias</a>&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;
   <a href="#-projeto">Projeto</a>&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;
-  <a href="#-layout">Layout</a>&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;
-  <a href="#-como-contribuir">Como contribuir</a>&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;
   <a href="#memo-licença">Licença</a>
 </p>
 
-## 🧠 O que aprendi
+> **Projeto de estudo, ainda fora do ar.** Para ver, rode no computador (seção "Como executar"): `npm run demo` sobe a API com dados em memória, sem banco.
 
-> Proposta de 01/11/2026, escrita a partir do código e das dependências. Ajuste com a sua experiência.
+Critérios, testes e medições: [docs/MVP.md](docs/MVP.md). O que falta: [issues abertas](https://github.com/douglasabnovato/dev-radar/issues). Ciclos anteriores: [docs/HISTORICO.md](docs/HISTORICO.md).
+
+Projeto de estudo (N1): 9 de 10 critérios aplicáveis atendidos. Finalizado: não. As dependências desta versão corrigem a maior parte dos alertas do Dependabot. Ficam o do `mongodb`, que pede outra versão maior do Mongoose, e os do `node-forge`, no app.
+
+## 🧠 O que aprendi
 
 - Integrar API, web React e app Expo.
 
-App móvel: Expo 57, React Native 0.86 e React Navigation 7 (desde 09/11/2026). O CI instala, testa e empacota para Android (`expo export`).
+  App móvel: Expo 57, React Native 0.86 e React Navigation 7 (desde 09/11/2026). O CI instala, testa e empacota para Android (`expo export`).
 
 - Buscar registros por localização, usando Mongoose e mapas no celular.
 - Atualizar telas em tempo real com Socket.IO.
@@ -55,25 +46,25 @@ O Dev Radar é uma aplicação que segue alguns parâmetros para localizar desen
 
 ## ▶️ Como executar
 
-Pré-requisitos: Node.js 22.12 ou mais (o `@axe-core/playwright` 4.14 exige; o CI usa o 22) e um cluster gratuito no MongoDB Atlas (ou `npm run demo`, sem banco).
+Pré-requisitos: Node.js 22.22.2 ou mais novo dentro do 22, ou 24.15 ou mais novo (o `jsdom` dos testes da web exige; o CI usa o 22) e um cluster gratuito no MongoDB Atlas (ou `npm run demo`, sem banco).
 
 ```bash
 # API (porta 3333)
 cd backend
 cp .env.example .env      # preencha MONGODB_URI
-npm install
-npm run dev               # ou npm start · npm test (10 testes)
+npm ci
+npm run dev               # ou npm start · npm test (15 testes, e 1 que pede TEST_MONGODB_URI)
 npm run demo              # sem MongoDB: dados em memória (somem ao parar)
 
 # Web (porta 3000)
 cd ../web
-npm install
+npm ci
 npm start                 # VITE_API_URL aponta para a API (padrão http://localhost:3333)
 npx playwright install chromium && npm run test:e2e   # fluxo principal no navegador; sobe a API de demonstração sozinho
 
 # Mobile
 cd ../mobile
-npm install
+npm ci
 # em app.json, troque expo.extra.apiUrl pelo IP da sua máquina na rede (ex.: http://192.168.0.10:3333)
 npx expo start
 ```
@@ -104,30 +95,6 @@ API no Render (web service free, com WebSocket) + MongoDB Atlas M0; web no Rende
 | [docs/ARQUITETURA.md](./docs/ARQUITETURA.md) | C4, modelo geoespacial, contrato e ADRs |
 | [docs/PLANO-DE-ACAO.md](./docs/PLANO-DE-ACAO.md) | Tarefas priorizadas por MoSCoW |
 
-| Momento | Nota MVP | Situação |
-|---|---|---|
-| Antes (27/09/2026) | 3,10 | Reprovado — credenciais do banco no código, tempo real quebrado e app móvel sem compilar |
-| Depois (27/09/2026) | 7,68 | Aprovado — falta trocar a senha do Atlas e validar o app num aparelho |
-
-## Estado e próximos passos (conferido em 18/11/2026)
-
-Projeto de estudo (N1): 10 de 10 critérios aplicáveis atendidos. Finalizado: sim. O Dependabot tem 1 alerta aberto no app móvel, o `minimatch`, aceito na [ADR-006](docs/ARQUITETURA.md#adr-006--aceitar-os-alertas-de-desenvolvimento-do-dependabot), porque fica nas ferramentas de build e não entra no app. A `master` exige PR e os 4 jobs do CI verdes (ruleset `principal-protegida`, #62).
-
-**O que foi feito**
-- Web migrada do Create React App para Vite e app móvel incluído no CI (#48); `zod` 4 na API (#50 a #56).
-- CI nos PRs para `developer/**`, `axios` 1.x no app e aviso quando a cota do GitHub acaba (#60).
-- Ciclo de 07/11/2026: app móvel migrado do Expo 43 para o Expo 57, com React Navigation 7; o `npm audit` do app foi para 0 crítico e 0 alto (#63). O CI empacota o app para Android.
-- Fluxo principal percorrido no navegador com Playwright, no job `e2e` do CI (#64); `npm run demo` sobe a API sem MongoDB.
-- Ciclo de 15/11/2026: axe no teste de navegador, em 3 estados (#70); token opcional do GitHub, `GITHUB_TOKEN`, para subir a cota de consultas (#65); mongoose 6.13.12; hipótese com meta no `docs/MVP.md`.
-- 16 e 17/11/2026: `glob` fora do app (#81 na sprint e #77 na `master`) e ADR-006 para os alertas que não chegam ao app (#78).
-
-**O que queremos fazer**
-- #69 Abrir o app migrado (Expo 57) num aparelho.
-- #85 Testar erro, vazio e localização negada na tela do mapa do app.
-- #84 Manter o `docs/MVP.md` e este README iguais ao que a API mostra.
-- #61 Decidir a publicação no Render (responsável). O endereço `dev-radar.onrender.com` respondeu 404 em 18/11/2026, por isso não há link aqui.
-- O `minimatch` da ADR-006 se revê na migração para o Expo 58.
-
 ## :rocket: Tecnologias
 
 Esse projeto foi desenvolvido com as seguintes tecnologias:
@@ -148,29 +115,16 @@ Esse projeto foi desenvolvido com as seguintes tecnologias:
 - MongoDB Atlas
 - MongoDB Compass
 
-### 🔖 Layout
-
-Você pode visualizar o layout do projeto através [desse link](https://www.figma.com/file).
-É necessário ter conta no [Figma](https://figma.com) para acessá-lo.
-
-## Configurar Ambiente
-
-- nodejs
-- chocolatey 
-- npm
-- yarn
-- vscode
-- extensões vscode: drácula e material icon theme
 
 ## Qual a proposta deste projeto - parte 1? Criando a base da aplicação 
 
 - [x] backend com Nodejs 
 - [x] regras de negócio 
 - [x] conexão com banco de dados
-- [x] envio de e-mail
+- [x] envio de e-mail (tema da aula; não está neste código)
 - [x] comunicação com webservices
-- [x] autenticação do usuário 
-- [x] criptografia e segurança
+- [x] autenticação do usuário (tema da aula; não está neste código)
+- [x] criptografia e segurança (tema da aula; não está neste código)
 - [x] Json a estrutura de dados para interligar o backend com o frontend 
 - [x] `yarn init -y` : na pasta C:\douglasabnovato\rocketseat\omnistack-10\backend
 - [x] `package.json` : arquivo de configuração
@@ -234,7 +188,7 @@ Você pode visualizar o layout do projeto através [desse link](https://www.figm
 
 ## :memo: Licença
 
-Esse projeto está sob a licença MIT. Veja o arquivo [LICENSE](.github/LICENSE.md) para mais detalhes.
+Esse projeto está sob a licença MIT.
 
 ---
 

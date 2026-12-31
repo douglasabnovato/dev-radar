@@ -25,13 +25,13 @@ function startDemo() {
     let notifier = { notifyNewDev: () => {} };
     const app = createApp({
         repository: createMemoryRepository(),
-        github: process.env.DEMO_GITHUB === 'offline' ? offlineGithub : createGithubService(),
+        github: process.env.DEMO_GITHUB === 'offline' ? offlineGithub : createGithubService(globalThis.fetch, env.githubToken),
         notifier: { notifyNewDev: (...args) => notifier.notifyNewDev(...args) },
         corsOrigin: env.corsOrigin,
         radiusMeters: env.searchRadiusMeters,
     });
     const server = http.createServer(app);
-    notifier = setupWebsocket(server, { corsOrigin: env.corsOrigin });
+    notifier = setupWebsocket(server, { corsOrigin: env.corsOrigin, radiusMeters: env.searchRadiusMeters });
     server.listen(env.port, () => console.log(`DevRadar API de demonstração (em memória) em http://localhost:${env.port}`));
     return server;
 }

@@ -6,10 +6,10 @@ const socketio = require('socket.io');
 const parseStringAsArray = require('./utils/parseStringAsArray');
 const calculateDistance = require('./utils/calculateDistance');
 
-const RADIUS_KM = 10;
+const RAIO_PADRAO_METROS = 10000;
 
-/* Guarda as conexões ativas num Map (inserção e remoção O(1)). */
-function createConnectionRegistry() {
+/* Guarda as conexões ativas num Map (inserção e remoção O(1)). O raio é o mesmo da busca (SEARCH_RADIUS_METERS). */
+function createConnectionRegistry(radiusMeters = RAIO_PADRAO_METROS) {
     const connections = new Map();
     return {
         /* Registra ou atualiza a conexão. */
@@ -26,7 +26,7 @@ function createConnectionRegistry() {
         findNearby(coordinates, techs) {
             return [...connections.values()].filter(
                 (connection) =>
-                    calculateDistance(coordinates, connection.coordinates) < RADIUS_KM &&
+                    calculateDistance(coordinates, connection.coordinates) * 1000 < radiusMeters &&
                     connection.techs.some((tech) => techs.includes(tech)),
             );
         },
@@ -39,9 +39,9 @@ function createConnectionRegistry() {
 }
 
 /* Liga o Socket.IO ao servidor HTTP e devolve o notificador usado pelo DevController. */
-function setupWebsocket(server, { corsOrigin = '*' } = {}) {
+function setupWebsocket(server, { corsOrigin = '*', radiusMeters } = {}) {
     const io = socketio(server, { cors: { origin: corsOrigin } });
-    const registry = createConnectionRegistry();
+    const registry = createConnectionRegistry(radiusMeters);
 
     io.on('connection', (socket) => {
         const latitude = Number(socket.handshake.query.latitude);

@@ -50,8 +50,8 @@ async function semViolacoes(page) {
 test("cadastra dev, encontra pela busca e remove", async ({ page, request }) => {
   await page.goto("/");
   await expect(page.getByRole("status").filter({ hasText: "Carregando devs" })).toHaveCount(0);
-  await expect(page.getByLabel("Latitude")).toHaveValue("-21.7642");
-  await expect(page.getByLabel("Longitude")).toHaveValue("-43.3503");
+  await expect(page.getByLabel("Latitude")).toHaveValue("-21.76");
+  await expect(page.getByLabel("Longitude")).toHaveValue("-43.35");
   await semViolacoes(page);
 
   await page.getByLabel("Usuário do GitHub").fill(usuario);
