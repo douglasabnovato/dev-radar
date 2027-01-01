@@ -6,14 +6,14 @@
 flowchart LR
   W([Dev na web]) -->|POST /devs| API
   M([Pessoa no app]) -->|GET /search| API
-  M <-->|Socket.IO new-dev| API[DevRadar API<br/>Node 20 · Express · Socket.IO]
+  M <-->|Socket.IO new-dev| API[DevRadar API<br/>Node 20.19+ · Express · Socket.IO]
   API -->|HTTPS| GH[(API do GitHub)]
   API --> DB[(MongoDB Atlas<br/>índice 2dsphere)]
 ```
 
 | Contêiner | Pasta | Tecnologia | Hospedagem gratuita |
 |---|---|---|---|
-| API + WebSocket | `backend/` | Node 20, Express 4, Socket.IO 4, Mongoose 6, zod | Render (web service free; suporta WebSocket) |
+| API + WebSocket | `backend/` | Node 20.19+ (CI em 22), Express 4, Socket.IO 4, Mongoose 9, zod | Render (web service free; suporta WebSocket) |
 | Web | `web/` | React 18, Vite 8 | Render (site estático) |
 | Mobile | `mobile/` | Expo, React Native, react-native-maps | Expo Go (desenvolvimento) |
 | Banco | — | MongoDB Atlas M0 (512 MB grátis) | Atlas |

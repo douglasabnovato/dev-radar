@@ -23,7 +23,7 @@ module.exports = {
         const changes = {};
         if (techs) changes.techs = techs;
         if (latitude !== undefined) changes.location = toPoint({ latitude, longitude });
-        return Dev.findOneAndUpdate({ github_username: username.toLowerCase() }, changes, { new: true }).lean();
+        return Dev.findOneAndUpdate({ github_username: username.toLowerCase() }, changes, { returnDocument: 'after' }).lean();
     },
 
     /* Remove o dev e devolve se existia. */

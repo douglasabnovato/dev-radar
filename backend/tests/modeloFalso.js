@@ -76,7 +76,7 @@ function createFakeDev() {
                 if (!doc) return null;
                 const before = structuredClone(doc);
                 Object.assign(doc, changes);
-                return options.new ? doc : before;
+                return options.returnDocument === 'after' ? doc : before;
             }),
         async deleteOne(filter) {
             const [doc] = select(filter);

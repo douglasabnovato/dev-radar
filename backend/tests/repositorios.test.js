@@ -84,6 +84,9 @@ test('contrato dos repositórios: MongoDB', { skip: URI || process.env.CI ? fals
     try {
         await mongoose.connection.dropDatabase();
         await Dev.createIndexes();
+        /* Sem o índice 2dsphere, o $near da busca por distância dá erro */
+        const indexes = await Dev.collection.indexes();
+        assert.ok(indexes.some(({ key }) => key.location === '2dsphere'), 'o índice 2dsphere é criado');
         await script(repository);
         await mongoose.connection.dropDatabase();
     } finally {

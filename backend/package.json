@@ -14,7 +14,7 @@
     "dotenv": "^16.6.1",
     "express": "^4.17.1",
     "helmet": "^8.3.0",
-    "mongoose": "^6.13.12",
+    "mongoose": "^9.14.2",
     "socket.io": "^4.3.1",
     "zod": "^4.6.6"
   },
@@ -26,6 +26,6 @@
   "author": "",
   "description": "API do DevRadar: cadastro de devs pelo GitHub e busca por tecnologia num raio de 10 km, com avisos em tempo real.",
   "engines": {
-    "node": ">=20"
+    "node": ">=20.19.0"
   }
 }
