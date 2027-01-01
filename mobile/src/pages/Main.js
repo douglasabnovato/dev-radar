@@ -1,7 +1,7 @@
 /*
  * Main.js · mapa com os devs próximos: pede a localização, busca por tecnologias e recebe novos devs em tempo real.
  */
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { StyleSheet, Image, View, Text, TextInput, TouchableOpacity, ActivityIndicator } from "react-native";
 import MapView, { Marker, Callout } from "react-native-maps";
 import { requestForegroundPermissionsAsync, getCurrentPositionAsync } from "expo-location";
@@ -16,6 +16,8 @@ function Main({ navigation }) {
   const [techs, setTechs] = useState("");
   const [message, setMessage] = useState("");
   const [loading, setLoading] = useState(false);
+  /* Número da última busca: a resposta de uma busca anterior é ignorada (#126) */
+  const lastSearch = useRef(0);
 
   /* Pede permissão e centraliza o mapa na posição atual; com o GPS desligado, avisa em vez de carregar para sempre. */
   async function loadInitialPosition() {
@@ -58,7 +60,9 @@ function Main({ navigation }) {
 
   /* Busca devs próximos pelas tecnologias digitadas. */
   async function loadDevs() {
+    const search = (lastSearch.current += 1);
     if (!techs.trim()) {
+      setLoading(false);
       setMessage("Digite ao menos uma tecnologia, por exemplo: React.");
       return;
     }
@@ -68,13 +72,15 @@ function Main({ navigation }) {
       const response = await api.get("/search", {
         params: { latitude: currentRegion.latitude, longitude: currentRegion.longitude, techs },
       });
+      if (search !== lastSearch.current) return;
       setDevs(response.data.devs);
       if (response.data.devs.length === 0) setMessage("Nenhum dev com essas tecnologias num raio de 10 km.");
       setupWebsocket();
     } catch (error) {
+      if (search !== lastSearch.current) return;
       setMessage((error.response && error.response.data && error.response.data.error) || "Não foi possível falar com o servidor.");
     } finally {
-      setLoading(false);
+      if (search === lastSearch.current) setLoading(false);
     }
   }
 
