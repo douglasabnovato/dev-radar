@@ -155,4 +155,61 @@ test("dev novo pelo socket aparece no mapa, sem duplicar e sem apagar os da busc
   expect(screen.queryByText("Linus")).toBeNull();
   expect(screen.getByText("Ada")).toBeOnTheScreen();
 });
+
+/* Respostas fora de ordem (#126): só a última busca muda o mapa, o aviso, o carregamento e o socket */
+function devDe(tech) {
+  return { _id: tech, name: `Dev ${tech}`, bio: "", techs: [tech], github_username: tech.toLowerCase(), avatar_url: "https://avatars.githubusercontent.com/u/1", location: { coordinates: [-46.63, -23.55] } };
+}
+
+/* Abre a tela e busca cada tecnologia sem esperar a resposta; devolve como responder a cada uma */
+async function buscarSemEsperar(...lista) {
+  const pedidos = {};
+  api.get.mockImplementation((_, { params }) => new Promise((resolver, rejeitar) => { pedidos[params.techs] = { resolver, rejeitar }; }));
+  await render(<Main navigation={navigation} />);
+  await screen.findByTestId("mapa");
+  for (const techs of lista) {
+    await fireEvent.changeText(screen.getByLabelText("Tecnologias para buscar, separadas por vírgula"), techs);
+    /* O fireEvent espera o loadDevs, e dois ao mesmo tempo travam a tela: aqui a busca do teclado começa sem ser esperada */
+    await act(async () => { screen.getByLabelText("Tecnologias para buscar, separadas por vírgula").props.onSubmitEditing(); });
+  }
+  return {
+    responder: (techs) => act(async () => pedidos[techs].resolver({ data: { devs: [devDe(techs)] } })),
+    falhar: (techs) => act(async () => pedidos[techs].rejeitar(new Error("Network Error"))),
+  };
+}
+
+test("resposta antiga que chega por último não troca o mapa nem o socket", async () => {
+  const { responder } = await buscarSemEsperar("React", "Vue");
+  await responder("Vue");
+  expect(screen.getByText("Dev Vue")).toBeOnTheScreen();
+  expect(screen.getByTestId("icone-buscar")).toBeOnTheScreen();
+  await responder("React");
+  expect(screen.getByText("Dev Vue")).toBeOnTheScreen();
+  expect(screen.queryByText("Dev React")).toBeNull();
+  expect(connect).toHaveBeenCalledTimes(1);
+  expect(connect).toHaveBeenCalledWith(-23.55, -46.63, "Vue");
+});
+
+test.each([
+  ["com resultado", (respostas) => respostas.responder("React")],
+  ["com erro", (respostas) => respostas.falhar("React")],
+])("busca antiga termina primeiro, %s: nada aparece e o carregamento segue até a atual", async (_, terminarAntiga) => {
+  const respostas = await buscarSemEsperar("React", "Vue");
+  await terminarAntiga(respostas);
+  expect(screen.queryByText("Dev React")).toBeNull();
+  expect(screen.queryByText("Não foi possível falar com o servidor.")).toBeNull();
+  expect(screen.queryByTestId("icone-buscar")).toBeNull();
+  await respostas.responder("Vue");
+  expect(screen.getByText("Dev Vue")).toBeOnTheScreen();
+  expect(screen.getByTestId("icone-buscar")).toBeOnTheScreen();
+});
+
+test("campo apagado com uma busca em andamento: o carregamento para e a resposta antiga não aparece", async () => {
+  const { responder } = await buscarSemEsperar("React", " ");
+  expect(screen.getByText("Digite ao menos uma tecnologia, por exemplo: React.")).toBeOnTheScreen();
+  expect(screen.getByTestId("icone-buscar")).toBeOnTheScreen();
+  await responder("React");
+  expect(screen.queryByText("Dev React")).toBeNull();
+  expect(screen.getByText("Digite ao menos uma tecnologia, por exemplo: React.")).toBeOnTheScreen();
+});
 /* fim de Main.test.js */
