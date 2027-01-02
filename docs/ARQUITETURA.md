@@ -74,7 +74,7 @@ Socket.IO: o cliente conecta com `query = { latitude, longitude, techs }`; receb
 - Em 09/11/2026 o app foi migrado do Expo SDK 43 para o 57, com React Navigation 7 no lugar do `react-navigation` 4 (#63). Falta abrir as telas num aparelho (#69).
 
 ### ADR-006 — Aceitar os alertas de desenvolvimento do Dependabot
-- **Status:** o nº 621 tem correção desde 27/12/2026 (adendo no fim desta ADR). Até ela chegar à `master`, está à espera do aceite do responsável; antes esta linha dizia "Aceita". **Data:** 16/11/2026.
+- **Status:** vale a regra geral abaixo. O nº 621 foi corrigido: o GitHub o fechou em 30/12/2026, às 22h28 (`fixed_at` 2026-12-31T01:27:55Z), e ele não precisa mais de aceite. Três alertas de desenvolvimento entram pela mesma regra (adendo de 02/01/2027). **Data:** 16/11/2026.
 - **Contexto:** em 16/11/2026, às 14h39, `gh api "repos/douglasabnovato/dev-radar/dependabot/alerts?state=open&per_page=100"` devolveu 3 alertas, todos em `mobile/package-lock.json`. API e web não têm alerta. Regra para os alertas, ordem do responsável repassada pelo DG líder em 16/11/2026: "Regra geral por ADR. alertas que nao atrapalham a producao, pode passar. os que atrapalham, entender, escolher a melhor estrategia para manter a funcionalidade". "Produção" é a API e a web publicadas e o JavaScript que o Metro empacota no app (estudo N1, roda no Expo Go, sem build em loja).
 - **Decisão:**
 
@@ -105,6 +105,20 @@ Socket.IO: o cliente conecta com `query = { latitude, longitude, techs }`; receb
 - **O risco era baixo:** o código do Expo registra que a falha não se aplica a ele, porque não muda o `optimizationLevel`.
 - **Só o CI prova:** a instalação pelo lock e os testes do app. O cálculo do `fingerprint` inteiro não foi rodado.
 - **Rever** quando o `@expo/fingerprint` pedir o `minimatch` 11: o `overrides` pode sair. Em 27/12/2026, nem o 0.23.1 pede.
+
+#### Adendo de 02/01/2027: três alertas de desenvolvimento dispensados pelo GitHub
+
+O GitHub dispensou estes alertas por uma regra automática dele, sem decisão de ninguém. O que os decide é a regra geral de 16/11/2026: "alertas que nao atrapalham a producao, pode passar". O responsável não avaliou cada um em particular.
+
+| Alerta | Pacote | Severidade | Quem o puxa | Por que não chega à produção | Correção |
+|---|---|---|---|---|---|
+| #646 | `parse5` 7.3.0 (GHSA-wp8c-jm64-5g84) | alta | `jest-expo` → `jest-environment-jsdom` → `jsdom` | Só roda nos testes do app. | 8.1.1, outra versão maior |
+| #643 | `semver` 7.0.0 (GHSA-rfgr-cjwv-66j6) | média | `nodemon` → `simple-update-notifier` | Só roda no `npm run dev`; a API sobe com `node src/index.js`. | 7.8.6; some com a saída do `nodemon` (#131) |
+| #141 | `semver` 7.0.0 (GHSA-c2qf-rxjj-qqgw) | alta | o mesmo do nº 643 | o mesmo do nº 643 | 7.5.2; some com a saída do `nodemon` (#131) |
+
+- **Prova** (02/01/2027, na `master` `2e3e55a`): os 3 `package-lock.json` foram percorridos só pelas dependências de produção. Nem `parse5` nem `semver` 7.0.0 aparecem em `backend` (111 pacotes), `web` (32) ou `mobile` (615). O app tem `semver` 6.3.2 e 7.8.6, fora da faixa dos alertas. Nos locks, os dois pacotes têm `"dev": true`, e o `render.yaml` instala a API com `npm ci --omit=dev`.
+- **Não refeito nesta data:** o mapa de fontes do `npx expo export` e o `npm audit`.
+- **Rever** se um dos dois aparecer entre as dependências de produção. O risco fica com quem desenvolve e com o CI.
 
 ## 6. Fora do escopo
 - Autenticação (hoje qualquer pessoa pode editar/remover um cadastro pelo nome de usuário — aceitável no MVP de portfólio, mas precisa de login com GitHub OAuth antes de uso real).
