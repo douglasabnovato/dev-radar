@@ -118,12 +118,11 @@ test("a posição que chega tarde não apaga o que está sendo digitado", async 
     };
   });
   await page.goto("/");
-  await page.getByLabel("Longitude").fill("-46.63");
   await page.getByLabel("Latitude").pressSequentially("-");
   await page.evaluate(() => window.chegarPosicao());
   await expect(page.getByText("Buscando sua localização…")).toHaveCount(0);
   await page.keyboard.type("23.55");
   await expect(page.getByLabel("Latitude")).toHaveValue("-23.55");
-  await expect(page.getByLabel("Longitude")).toHaveValue("-46.63");
+  await expect(page.getByLabel("Longitude")).toHaveValue("");
 });
 /* Fim de fluxo.e2e.js */

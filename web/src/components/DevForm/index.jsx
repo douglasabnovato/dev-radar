@@ -24,14 +24,14 @@ function DevForm({ onSubmit }) {
     }
     navigator.geolocation.getCurrentPosition(
       (position) => {
-        /* 2 casas decimais, cerca de 1 km: a posição fica pública e não precisa mostrar o endereço da pessoa */
-        /* A posição pode levar 30 s: o que a pessoa já escreveu fica (#132). Um "-" sozinho ainda não é número, e o campo diz que está vazio */
-        const fill = (input, set, value) => {
-          if (!input.current?.validity.badInput) set((typed) => typed || String(Number(value.toFixed(2))));
-        };
-        fill(latitudeInput, setLatitude, position.coords.latitude);
-        fill(longitudeInput, setLongitude, position.coords.longitude);
         setGeoMessage("");
+        /* A posição pode levar 30 s. Latitude e longitude são um par: se a pessoa já escreveu uma, misturar com a do aparelho daria outro lugar (#132).
+           Um "-" sozinho ainda não é número, e o campo diz que está vazio: por isso o badInput */
+        const typed = [latitudeInput, longitudeInput].some(({ current }) => current && (current.value || current.validity.badInput));
+        if (typed) return;
+        /* 2 casas decimais, cerca de 1 km: a posição fica pública e não precisa mostrar o endereço da pessoa */
+        setLatitude(String(Number(position.coords.latitude.toFixed(2))));
+        setLongitude(String(Number(position.coords.longitude.toFixed(2))));
       },
       () => setGeoMessage("Não foi possível obter sua localização. Preencha latitude e longitude."),
       { timeout: 30000 }

@@ -49,16 +49,16 @@ describe("App", () => {
   });
 
   /* A posição chega quando o teste manda, como no navegador que demora a responder (#132) */
-  test("a posição que chega depois não troca o que a pessoa digitou e preenche só o campo vazio", async () => {
+  test.each([["Latitude", "Longitude"], ["Longitude", "Latitude"]])("com só a %s digitada, a posição que chega depois não mexe em nenhum dos dois campos", async (typed, empty) => {
     let arrive;
     global.navigator.geolocation = { getCurrentPosition: (ok) => (arrive = () => ok({ coords: { latitude: -21.764234, longitude: -43.350312 } })) };
     api.get.mockResolvedValueOnce({ data: [] });
     render(<App />);
     await screen.findByText(/Nenhum dev cadastrado/);
-    fireEvent.change(screen.getByLabelText("Latitude"), { target: { value: "0" } });
+    fireEvent.change(screen.getByLabelText(typed), { target: { value: "0" } });
     act(() => arrive());
-    expect(screen.getByLabelText("Latitude")).toHaveValue(0);
-    expect(screen.getByLabelText("Longitude")).toHaveValue(-43.35);
+    expect(screen.getByLabelText(typed)).toHaveValue(0);
+    expect(screen.getByLabelText(empty)).toHaveValue(null);
     expect(screen.queryByText("Buscando sua localização…")).toBeNull();
   });
 
