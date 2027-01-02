@@ -109,4 +109,20 @@ test("cadastra dev, encontra pela busca e remove", async ({ page, request }) => 
   await page.reload();
   await expect(page.locator(".dev-item").filter({ hasText: `Dev ${usuario}` })).toHaveCount(0);
 });
+
+/* No navegador, porque o jsdom não conhece o campo de número com um "-" sozinho (#132) */
+test("a posição que chega tarde não apaga o que está sendo digitado", async ({ page }) => {
+  await page.addInitScript(() => {
+    navigator.geolocation.getCurrentPosition = (ok) => {
+      window.chegarPosicao = () => ok({ coords: { latitude: -21.7642, longitude: -43.3503 } });
+    };
+  });
+  await page.goto("/");
+  await page.getByLabel("Latitude").pressSequentially("-");
+  await page.evaluate(() => window.chegarPosicao());
+  await expect(page.getByText("Buscando sua localização…")).toHaveCount(0);
+  await page.keyboard.type("23.55");
+  await expect(page.getByLabel("Latitude")).toHaveValue("-23.55");
+  await expect(page.getByLabel("Longitude")).toHaveValue("");
+});
 /* Fim de fluxo.e2e.js */
