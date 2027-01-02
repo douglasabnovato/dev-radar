@@ -27,7 +27,7 @@
 
 Critérios, testes e medições: [docs/MVP.md](docs/MVP.md). O que falta: [issues abertas](https://github.com/douglasabnovato/dev-radar/issues). Ciclos anteriores: [docs/HISTORICO.md](docs/HISTORICO.md).
 
-Projeto de estudo (N1): 9 de 10 critérios aplicáveis atendidos. Finalizado: não. As dependências desta versão corrigem a maior parte dos alertas do Dependabot. Em 01/01/2027, ficam 2 do `glob`, no app.
+Projeto de estudo (N1): 9 de 10 critérios aplicáveis atendidos. Finalizado: não. As dependências desta versão corrigem a maior parte dos alertas do Dependabot. Em 01/01/2027, restavam 2 do `glob`, no app, que esta versão corrige; falta o GitHub confirmar.
 
 ## 🧠 O que aprendi
 
