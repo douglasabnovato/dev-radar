@@ -1,7 +1,7 @@
 /*
  * DevForm · cadastro de dev: preenche latitude/longitude pelo navegador e mostra erros e sucesso da API.
  */
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { errorMessage } from "../../services/api";
 import "./style.css";
 
@@ -14,6 +14,8 @@ function DevForm({ onSubmit }) {
   const [geoMessage, setGeoMessage] = useState("Buscando sua localização…");
   const [feedback, setFeedback] = useState(null);
   const [sending, setSending] = useState(false);
+  const latitudeInput = useRef(null);
+  const longitudeInput = useRef(null);
 
   useEffect(() => {
     if (!navigator.geolocation) {
@@ -23,8 +25,12 @@ function DevForm({ onSubmit }) {
     navigator.geolocation.getCurrentPosition(
       (position) => {
         /* 2 casas decimais, cerca de 1 km: a posição fica pública e não precisa mostrar o endereço da pessoa */
-        setLatitude(String(Number(position.coords.latitude.toFixed(2))));
-        setLongitude(String(Number(position.coords.longitude.toFixed(2))));
+        /* A posição pode levar 30 s: o que a pessoa já escreveu fica (#132). Um "-" sozinho ainda não é número, e o campo diz que está vazio */
+        const fill = (input, set, value) => {
+          if (!input.current?.validity.badInput) set((typed) => typed || String(Number(value.toFixed(2))));
+        };
+        fill(latitudeInput, setLatitude, position.coords.latitude);
+        fill(longitudeInput, setLongitude, position.coords.longitude);
         setGeoMessage("");
       },
       () => setGeoMessage("Não foi possível obter sua localização. Preencha latitude e longitude."),
@@ -65,11 +71,11 @@ function DevForm({ onSubmit }) {
       <div className="input-group">
         <div className="input-block">
           <label htmlFor="latitude">Latitude</label>
-          <input type="number" step="any" min="-90" max="90" name="latitude" id="latitude" required value={latitude} onChange={(e) => setLatitude(e.target.value)} />
+          <input ref={latitudeInput} type="number" step="any" min="-90" max="90" name="latitude" id="latitude" required value={latitude} onChange={(e) => setLatitude(e.target.value)} />
         </div>
         <div className="input-block">
           <label htmlFor="longitude">Longitude</label>
-          <input type="number" step="any" min="-180" max="180" name="longitude" id="longitude" required value={longitude} onChange={(e) => setLongitude(e.target.value)} />
+          <input ref={longitudeInput} type="number" step="any" min="-180" max="180" name="longitude" id="longitude" required value={longitude} onChange={(e) => setLongitude(e.target.value)} />
         </div>
       </div>
       <p className="form-hint">A posição e o perfil do GitHub ficam visíveis para quem usa o DevRadar. Preenchemos uma posição aproximada, de cerca de 1 km.</p>

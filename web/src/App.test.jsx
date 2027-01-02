@@ -2,7 +2,7 @@
  * App.test.js · estados da tela (carregando, erro com retry, vazio, lista) e cadastro com mensagem da API.
  */
 import React from "react";
-import { render, screen, fireEvent } from "@testing-library/react";
+import { render, screen, fireEvent, act } from "@testing-library/react";
 import App from "./App";
 import api from "./services/api";
 
@@ -46,6 +46,20 @@ describe("App", () => {
     await screen.findByText(/Nenhum dev cadastrado/);
     expect(screen.getByLabelText("Latitude")).toHaveValue(-21.76);
     expect(screen.getByLabelText("Longitude")).toHaveValue(-43.35);
+  });
+
+  /* A posição chega quando o teste manda, como no navegador que demora a responder (#132) */
+  test("a posição que chega depois não troca o que a pessoa digitou e preenche só o campo vazio", async () => {
+    let arrive;
+    global.navigator.geolocation = { getCurrentPosition: (ok) => (arrive = () => ok({ coords: { latitude: -21.764234, longitude: -43.350312 } })) };
+    api.get.mockResolvedValueOnce({ data: [] });
+    render(<App />);
+    await screen.findByText(/Nenhum dev cadastrado/);
+    fireEvent.change(screen.getByLabelText("Latitude"), { target: { value: "0" } });
+    act(() => arrive());
+    expect(screen.getByLabelText("Latitude")).toHaveValue(0);
+    expect(screen.getByLabelText("Longitude")).toHaveValue(-43.35);
+    expect(screen.queryByText("Buscando sua localização…")).toBeNull();
   });
 
   test("remover anuncia a saída e leva o foco ao título da lista", async () => {
