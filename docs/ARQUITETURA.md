@@ -118,6 +118,7 @@ O GitHub dispensou estes alertas por uma regra automática dele, sem decisão de
 
 - **Prova** (02/01/2027, na `master` `2e3e55a`): os 3 `package-lock.json` foram percorridos só pelas dependências de produção. Nem `parse5` nem `semver` 7.0.0 aparecem em `backend` (111 pacotes), `web` (32) ou `mobile` (615). O app tem `semver` 6.3.2 e 7.8.6, fora da faixa dos alertas. Nos locks, os dois pacotes têm `"dev": true`, e o `render.yaml` instala a API com `npm ci --omit=dev`.
 - **Não refeito nesta data:** o mapa de fontes do `npx expo export` e o `npm audit`.
+- **Nesta versão, o `nodemon` saiu** (#131): o `npm run dev` usa o `node --watch`, e o `semver` 7.0.0 não está mais no lock. Os nº 643 e 141 devem aparecer como corrigidos quando ela chegar à `master`. Fica o nº 646.
 - **Rever** se um dos dois aparecer entre as dependências de produção. O risco fica com quem desenvolve e com o CI.
 
 ## 6. Fora do escopo

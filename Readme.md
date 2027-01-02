@@ -53,7 +53,7 @@ Pré-requisitos: Node.js 22.22.2 ou mais novo dentro do 22, ou 24.15 ou mais nov
 cd backend
 cp .env.example .env      # preencha MONGODB_URI
 npm ci
-npm run dev               # ou npm start · npm test (15 testes, e 1 que pede TEST_MONGODB_URI)
+npm run dev               # reinicia ao salvar (node --watch) · ou npm start · npm test (15 testes, e 1 que pede TEST_MONGODB_URI)
 npm run demo              # sem MongoDB: dados em memória (somem ao parar)
 
 # Web (porta 3000)
@@ -131,7 +131,7 @@ Esse projeto foi desenvolvido com as seguintes tecnologias:
 - [x] `yarn add express` : auxilia na criação de rotas
 - [x] `node index.js`: executa nosso servidor
 - [x] `npm init -y`: vou usar npm
-- [x] `npm install nodemon - D`: restartar o servidor
+- [x] `npm install nodemon - D`: restartar o servidor (desde 02/01/2027, o `node --watch` faz isso)
 - [x] Ferramenta Insomnia: configurar rest
 - [x] Listar Usuários - GET: criar nova requisição
 - [x] Métodos HTTP: get, post, put, delete

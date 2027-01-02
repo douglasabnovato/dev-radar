@@ -41,6 +41,7 @@ App migrado para o Expo 57 e React Navigation 7 (#63); fluxo principal percorrid
 
 ## Histórico
 
+- 02/01/2027: o `nodemon` sai da API (#131), com os 33 pacotes que só ele usava; o `npm run dev` passa a reiniciar com o `node --watch`. Corrige os nº 643 e 141, do `semver`, que o GitHub tinha dispensado sozinho. Nenhum critério muda.
 - 01/01/2027, 23h59: 0 alertas abertos do Dependabot, depois do `glob` 15 na `master` (#133). Critério 9: Parcial → Atende. Resumo: 9 → 10 de 10; Finalizado: não → sim. Seguem com o responsável a publicação (#61) e o app num aparelho (#69).
 - 01/01/2027, mais tarde: o `glob` das ferramentas do Expo 57 passa da 14.0.9 para a 15.0.21, por `overrides` no `mobile/package.json`. Corrige os nº 674 e 675. Os testes do app e o `expo export` do Android ficam com o CI; `expo prebuild` e `expo run:ios` não foram testados. O `overrides` sai quando o app for para o Expo 58. Critério 9: segue Parcial até o GitHub mostrar 0 alertas.
 - 01/01/2027: 3 alertas abertos do Dependabot: o `mongodb` (nº 639, crítico), na API, e 2 do `glob` (nº 674 e 675), no app. Mongoose 6 → 9 na API (#128), com o `mongodb` 7.10.1, que corrige o nº 639. O teste com o MongoDB passa a conferir o índice `2dsphere`. Critério 9: segue Parcial, pelos 2 do `glob`.

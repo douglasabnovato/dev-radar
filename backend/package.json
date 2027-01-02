@@ -5,7 +5,7 @@
   "license": "MIT",
   "scripts": {
     "start": "node src/index.js",
-    "dev": "nodemon src/index.js",
+    "dev": "node --watch src/index.js",
     "demo": "node src/demo.js",
     "test": "node --test"
   },
@@ -19,7 +19,6 @@
     "zod": "^4.6.6"
   },
   "devDependencies": {
-    "nodemon": "^2.0.14",
     "supertest": "^7.3.0"
   },
   "keywords": [],
